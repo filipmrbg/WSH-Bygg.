@@ -109,9 +109,13 @@ export default function ServicesOverview() {
             flexWrap: 'wrap',
           }}>
             {services.map((svc) => (
-              <button
+              <a
                 key={svc.slug}
-                onClick={() => scrollToSection(svc.slug)}
+                href={`#${svc.slug}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToSection(svc.slug);
+                }}
                 style={{
                   background: '#f1f5f9',
                   border: '1px solid #e2e8f0',
@@ -123,6 +127,8 @@ export default function ServicesOverview() {
                   cursor: 'pointer',
                   transition: 'all 0.2s ease',
                   fontFamily: 'var(--font-family)',
+                  textDecoration: 'none',
+                  display: 'inline-block',
                 }}
                 onMouseEnter={(e) => {
                   e.currentTarget.style.background = 'var(--color-primary)';
@@ -136,7 +142,7 @@ export default function ServicesOverview() {
                 }}
               >
                 {svc.title}
-              </button>
+              </a>
             ))}
           </div>
         </div>
@@ -158,15 +164,10 @@ export default function ServicesOverview() {
               }}
             >
               <div style={container}>
-                <div style={{
-                  display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-                  gap: '50px',
-                  alignItems: 'center',
-                }}>
+                <div className="service-overview-grid">
 
                   {/* Image Column */}
-                  <div style={{ order: isEven ? 1 : 2 }}>
+                  <div className={`service-overview-img ${isEven ? 'even' : 'odd'}`}>
                     <ScrollReveal animation={isEven ? 'fade-right' : 'fade-left'}>
                       <div style={{
                         position: 'relative',
@@ -194,7 +195,7 @@ export default function ServicesOverview() {
                   </div>
 
                   {/* Content Column */}
-                  <div style={{ order: isEven ? 2 : 1 }}>
+                  <div className={`service-overview-content ${isEven ? 'even' : 'odd'}`}>
                     <ScrollReveal animation={isEven ? 'fade-left' : 'fade-right'}>
                       <h2 style={{
                         color: 'var(--color-text-dark)',
@@ -258,6 +259,34 @@ export default function ServicesOverview() {
 
       {/* ── CTA BANNER ────────────────────────────────────────── */}
       <CTABanner />
+
+      <style>{`
+        .service-overview-grid {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 50px;
+          align-items: center;
+        }
+        .service-overview-img.even { order: 1; }
+        .service-overview-content.even { order: 2; }
+        .service-overview-img.odd { order: 2; }
+        .service-overview-content.odd { order: 1; }
+
+        @media (max-width: 820px) {
+          .service-overview-grid {
+            grid-template-columns: 1fr;
+            gap: 28px;
+          }
+          .service-overview-img.even,
+          .service-overview-img.odd {
+            order: 1;
+          }
+          .service-overview-content.even,
+          .service-overview-content.odd {
+            order: 2;
+          }
+        }
+      `}</style>
 
     </main>
   );
