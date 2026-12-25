@@ -10,6 +10,7 @@ const Quote = lazy(() => import('./pages/Quote'));
 const ServicesOverview = lazy(() => import('./pages/ServicesOverview'));
 const Animations = lazy(() => import('./pages/Animations'));
 const ServiceDetail = lazy(() => import('./pages/ServiceDetail'));
+const NotFound = lazy(() => import('./pages/NotFound'));
 
 function ScrollToTop() {
   const { pathname, hash, state } = useLocation();
@@ -73,7 +74,7 @@ export default function App() {
           <Route path="/kontakt" element={<PageWrapper><Contact /></PageWrapper>} />
           <Route path="/offert" element={<PageWrapper><Quote /></PageWrapper>} />
           <Route path="/animationer" element={<PageWrapper><Animations /></PageWrapper>} />
-          <Route path="*" element={<PageWrapper><Home /></PageWrapper>} />
+          <Route path="*" element={<PageWrapper><NotFound /></PageWrapper>} />
         </Routes>
       </Suspense>
       <Footer />

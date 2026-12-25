@@ -52,7 +52,7 @@ const homeFaqItems = [
 
 export default function Home() {
   usePageTitle(
-    'WSH Bygg | Din byggfirma i Alfta, Edsbyn, Bollnäs & Hälsingland',
+    'Byggfirma i Alfta, Edsbyn & Bollnäs | WSH Bygg – Nybyggnation, Renovering, Takbyte & Gjutning',
     'WSH Bygg i Alfta utför nybyggnation, renovering, tillbyggnad, gjutning, grundarbete och takbyten i Ovanåkers kommun, Edsbyn, Bollnäs och hela Hälsingland. Kontakta oss för fri offert!'
   );
 
@@ -228,6 +228,17 @@ export default function Home() {
                 textShadow: '0 4px 18px rgba(0, 0, 0, 0.75)',
               }}>
                 WSH<br />BYGG
+                <span style={{
+                  display: 'block',
+                  fontSize: 'clamp(1rem, 2vw, 1.35rem)',
+                  fontWeight: 700,
+                  letterSpacing: '0.06em',
+                  color: 'var(--color-primary)',
+                  marginTop: '14px',
+                  lineHeight: 1.25,
+                }}>
+                  Byggfirma &amp; snickare i Alfta, Edsbyn &amp; Bollnäs
+                </span>
               </h1>
             </ScrollReveal>
 

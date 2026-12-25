@@ -4,12 +4,20 @@ import images from '../data/images';
 import business from '../data/business';
 
 const serviceLinks = [
+  { label: 'Alla tjänster', href: '/tjanster' },
   { label: 'Nybyggnation', href: '/tjanster/nybyggnation' },
   { label: 'Renovering', href: '/tjanster/renovering' },
   { label: 'Tillbyggnad', href: '/tjanster/tillbyggnad' },
   { label: 'Takbyte', href: '/tjanster/takbyte' },
   { label: 'Gjutningar', href: '/tjanster/gjutning' },
   { label: 'Garage', href: '/tjanster/garage' },
+];
+
+const quickLinks = [
+  { label: 'Hem', href: '/' },
+  { label: 'Om oss', href: '/om-oss' },
+  { label: 'Kontakt', href: '/kontakt' },
+  { label: 'Begär offert', href: '/offert' },
 ];
 
 const socialIcons = [
@@ -36,7 +44,7 @@ export default function Footer() {
       <div style={{ maxWidth: 'var(--container-max)', margin: '0 auto', padding: '80px clamp(20px, 5vw, 40px) 0' }}>
         <div className="footer-grid" style={{
           display: 'grid',
-          gridTemplateColumns: '1fr 1fr 1fr',
+          gridTemplateColumns: '1.3fr 1fr 0.8fr 1.1fr',
           gap: '40px',
         }}>
           <div>
@@ -126,7 +134,35 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Column 3: Contact */}
+          {/* Column 3: Snabblänkar */}
+          <div>
+            <h3 style={{ fontWeight: 700, color: 'var(--color-text-dark)', fontSize: '1rem', margin: '0 0 20px 0' }}>
+              Navigera
+            </h3>
+            <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
+              {quickLinks.map(link => (
+                <li key={link.href}>
+                  <Link
+                    to={link.href}
+                    style={{
+                      color: 'var(--color-gray-600)',
+                      textDecoration: 'none',
+                      lineHeight: '2.2',
+                      fontSize: '0.95rem',
+                      display: 'inline-block',
+                      transition: 'color 0.2s ease',
+                    }}
+                    onMouseEnter={e => (e.currentTarget.style.color = 'var(--color-primary)')}
+                    onMouseLeave={e => (e.currentTarget.style.color = 'var(--color-gray-600)')}
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Column 4: Contact */}
           <div>
             <h3 style={{ fontWeight: 700, color: 'var(--color-text-dark)', fontSize: '1rem', margin: '0 0 20px 0' }}>
               Kontaktuppgifter

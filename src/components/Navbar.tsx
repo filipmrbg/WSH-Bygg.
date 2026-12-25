@@ -98,7 +98,7 @@ export default function Navbar() {
     }
   }
 
-  function handleNavClick(href: string) {
+  function handleNavClick(e: React.MouseEvent, href: string) {
     setMobileOpen(false);
     setIsServicesOpen(false);
     document.body.style.overflow = '';
@@ -107,6 +107,7 @@ export default function Navbar() {
       const [path, hashId] = href.split('#');
       const targetPath = path || '/';
       if (location.pathname === targetPath) {
+        e.preventDefault();
         const el = document.getElementById(hashId);
         if (el) {
           const y = el.getBoundingClientRect().top + window.pageYOffset - 90;
@@ -114,10 +115,13 @@ export default function Navbar() {
           window.history.pushState(null, '', `#${hashId}`);
         }
       } else {
+        e.preventDefault();
         navigate(href, { state: { scrollTo: hashId } });
       }
+    } else if (location.pathname === href) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     } else {
-      navigate(href);
       window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
     }
   }
@@ -194,8 +198,9 @@ export default function Navbar() {
                   onMouseEnter={handleMouseEnter}
                   onMouseLeave={handleMouseLeave}
                 >
-                  <button
-                    onClick={() => handleNavClick(link.href)}
+                  <Link
+                    to={link.href}
+                    onClick={e => handleNavClick(e, link.href)}
                     style={{
                       background: active || isServicesOpen ? 'rgba(255,255,255,0.1)' : 'none',
                       border: 'none',
@@ -211,6 +216,7 @@ export default function Navbar() {
                       display: 'inline-flex',
                       alignItems: 'center',
                       gap: '5px',
+                      textDecoration: 'none',
                     }}
                   >
                     <span>{link.label}</span>
@@ -222,7 +228,7 @@ export default function Navbar() {
                         opacity: 0.8,
                       }}
                     />
-                  </button>
+                  </Link>
 
                   {/* Clean Dropdown */}
                   <div
@@ -248,9 +254,10 @@ export default function Navbar() {
                     }}
                   >
                     {services.map(svc => (
-                      <button
+                      <Link
                         key={svc.slug}
-                        onClick={() => handleNavClick(svc.href)}
+                        to={svc.href}
+                        onClick={e => handleNavClick(e, svc.href)}
                         style={{
                           width: '100%',
                           display: 'block',
@@ -266,6 +273,7 @@ export default function Navbar() {
                           cursor: 'pointer',
                           transition: 'background 0.15s ease, color 0.15s ease',
                           whiteSpace: 'nowrap',
+                          textDecoration: 'none',
                         }}
                         onMouseEnter={e => {
                           const el = e.currentTarget as HTMLElement;
@@ -279,7 +287,7 @@ export default function Navbar() {
                         }}
                       >
                         {svc.title}
-                      </button>
+                      </Link>
                     ))}
                   </div>
                 </div>
@@ -287,9 +295,10 @@ export default function Navbar() {
             }
 
             return (
-              <button
+              <Link
                 key={link.href}
-                onClick={() => handleNavClick(link.href)}
+                to={link.href}
+                onClick={e => handleNavClick(e, link.href)}
                 style={{
                   background: active ? 'rgba(255,255,255,0.1)' : 'none',
                   border: 'none',
@@ -302,6 +311,7 @@ export default function Navbar() {
                   borderRadius: 'var(--border-radius-pill)',
                   transition: 'background 0.2s ease, color 0.2s ease',
                   whiteSpace: 'nowrap',
+                  textDecoration: 'none',
                 }}
                 onMouseEnter={e => {
                   if (!active) (e.currentTarget as HTMLElement).style.background = 'rgba(255,255,255,0.07)';
@@ -311,7 +321,7 @@ export default function Navbar() {
                 }}
               >
                 {link.label}
-              </button>
+              </Link>
             );
           })}
         </div>
@@ -467,9 +477,10 @@ export default function Navbar() {
           const active = isActive(link.href, location.pathname, activeSection);
           const delay = idx * 60;
           return (
-            <button
+            <Link
               key={link.href}
-              onClick={() => handleNavClick(link.href)}
+              to={link.href}
+              onClick={e => handleNavClick(e, link.href)}
               style={{
                 background: 'none',
                 border: 'none',
@@ -481,6 +492,7 @@ export default function Navbar() {
                 padding: '8px 32px',
                 borderRadius: 'var(--border-radius-pill)',
                 letterSpacing: '-0.01em',
+                textDecoration: 'none',
                 opacity: mobileOpen ? 1 : 0,
                 transform: mobileOpen ? 'translateX(0)' : 'translateX(20px)',
                 transition: 'opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s ease',
@@ -490,7 +502,7 @@ export default function Navbar() {
               onMouseLeave={e => { if (!active) (e.currentTarget as HTMLElement).style.color = 'var(--color-white)'; }}
             >
               {link.label}
-            </button>
+            </Link>
           );
         })}
 

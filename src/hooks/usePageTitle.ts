@@ -1,8 +1,9 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 
-export function usePageTitle(title: string, description?: string) {
+export function usePageTitle(title: string, description?: string, options?: { noIndex?: boolean }) {
   const { pathname } = useLocation();
+  const noIndex = options?.noIndex ?? false;
 
   useEffect(() => {
     // 1. Update Document Title
@@ -22,6 +23,18 @@ export function usePageTitle(title: string, description?: string) {
       document.head.appendChild(metaDescription);
     }
 
+    // 2b. Update Robots
+    let metaRobots = document.querySelector('meta[name="robots"]');
+    const robotsValue = noIndex ? 'noindex, follow' : 'index, follow';
+    if (metaRobots) {
+      metaRobots.setAttribute('content', robotsValue);
+    } else {
+      metaRobots = document.createElement('meta');
+      metaRobots.setAttribute('name', 'robots');
+      metaRobots.setAttribute('content', robotsValue);
+      document.head.appendChild(metaRobots);
+    }
+
     // 3. Update Open Graph Title & Description
     const ogTitle = document.querySelector('meta[property="og:title"]');
     if (ogTitle) ogTitle.setAttribute('content', title);
@@ -37,7 +50,8 @@ export function usePageTitle(title: string, description?: string) {
     if (twitterDescription) twitterDescription.setAttribute('content', activeDesc);
 
     // 5. Update Canonical Link
-    const absoluteUrl = `https://wshbygg.se${pathname === '/' ? '' : pathname}`;
+    const cleanPath = pathname === '/' ? '/' : pathname.replace(/\/+$/, '');
+    const absoluteUrl = `https://wshbygg.se${cleanPath}`;
     let canonical = document.querySelector('link[rel="canonical"]');
     if (canonical) {
       canonical.setAttribute('href', absoluteUrl);
@@ -52,6 +66,6 @@ export function usePageTitle(title: string, description?: string) {
     const ogUrl = document.querySelector('meta[property="og:url"]');
     if (ogUrl) ogUrl.setAttribute('content', absoluteUrl);
 
-  }, [title, description, pathname]);
+  }, [title, description, pathname, noIndex]);
 }
 
